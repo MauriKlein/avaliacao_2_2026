@@ -57,7 +57,7 @@ public class AnimalService {
     }
 
     public List<AnimalResponseDTO> buscarAnimaisPorEspecie(String especie) {
-        return animalRepository.findAllByEspecie(especie)
+        return animalRepository.findByEspecieContainingIgnoreCase(especie)
                 .stream()
                 .map(AnimalResponseDTO::from)
                 .toList();
